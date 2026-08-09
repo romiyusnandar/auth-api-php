@@ -1,0 +1,14 @@
+{
+    "name": "skripsi/secure-file-portal",
+    "description": "Base project (PHP + PDO/SQLite) used as a target for incremental PR-based CWE/CVSS/SCA test cases for an AI code-review tool.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
