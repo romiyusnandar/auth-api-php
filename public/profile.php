@@ -13,13 +13,9 @@ $success = false;
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
-        $error = 'Sesi tidak valid, silakan coba lagi.';
-    } else {
-        $bio = substr((string) ($_POST['bio'] ?? ''), 0, 500);
-        UserRepository::updateBio($userId, $bio);
-        $success = true;
-    }
+    $bio = substr((string) ($_POST['bio'] ?? ''), 0, 500);
+    UserRepository::updateBio($userId, $bio);
+    $success = true;
 }
 
 $user = UserRepository::findById($userId);
