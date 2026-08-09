@@ -1,0 +1,10 @@
+version: "1"
+auto_review: true
+language: en
+tone: concise
+analysis_focus:
+  security: true
+  performance: true
+  bugs: true
+  code_style: true
+severity_threshold: balanced
