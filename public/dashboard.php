@@ -38,7 +38,7 @@ require __DIR__ . '/../views/partials/header.php';
         <tr><th>Nama</th><th>Ukuran</th><th>Diunggah</th><th></th></tr>
         <?php foreach ($files as $file): ?>
             <tr>
-                <td><?= htmlspecialchars($file['original_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= $file['original_name'] ?></td>
                 <td><?= number_format($file['size_bytes'] / 1024, 1) ?> KB</td>
                 <td><?= htmlspecialchars($file['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
                 <td><a href="/download.php?id=<?= (int) $file['id'] ?>">Download</a></td>
