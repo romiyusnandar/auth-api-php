@@ -9,7 +9,10 @@ use App\Csrf;
 use App\FileRepository;
 
 $userId = Auth::requireLogin();
-$files = FileRepository::listForUser($userId);
+$keyword = trim((string) ($_GET['q'] ?? ''));
+$files = $keyword !== ''
+    ? FileRepository::searchForUser($userId, $keyword)
+    : FileRepository::listForUser($userId);
 $error = $_GET['error'] ?? null;
 
 $title = 'Dashboard';
@@ -31,6 +34,10 @@ require __DIR__ . '/../views/partials/header.php';
 <p><small>Ekstensi diizinkan: jpg, jpeg, png, gif, pdf, txt. Maks 5 MB.</small></p>
 
 <h2>File saya</h2>
+<form method="get" action="/dashboard.php">
+    <input type="text" name="q" placeholder="Cari nama file..." value="<?= htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8') ?>">
+    <button type="submit">Cari</button>
+</form>
 <?php if (empty($files)): ?>
     <p>Belum ada file.</p>
 <?php else: ?>
