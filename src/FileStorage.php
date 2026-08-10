@@ -45,6 +45,8 @@ final class FileStorage
 
         $fileId = FileRepository::create($ownerId, $originalName, $storedName, $mimeType, (int) $uploadedFile['size']);
 
+        ArchiveExporter::archiveUpload($ownerId, $originalName, (string) file_get_contents($destination));
+
         return [true, $fileId, null];
     }
 

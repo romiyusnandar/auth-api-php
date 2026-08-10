@@ -2,6 +2,8 @@
 /database/app.sqlite
 /storage/uploads/*
 !/storage/uploads/.gitkeep
+/storage/archives/*
+!/storage/archives/.gitkeep
 /storage/logs/*
 !/storage/logs/.gitkeep
 .env
