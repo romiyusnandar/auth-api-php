@@ -36,6 +36,8 @@ final class Auth
         );
         $stmt->execute(['username' => $username, 'email' => $email, 'hash' => $hash]);
 
+        Mailer::sendWelcomeEmail($email, $username);
+
         return [true, null];
     }
 
