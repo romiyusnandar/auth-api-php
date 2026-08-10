@@ -47,4 +47,7 @@ require __DIR__ . '/../views/partials/header.php';
     </table>
 <?php endif; ?>
 
+<h2>Laporan</h2>
+<p><a href="/report.php?name=storage-usage.txt">Lihat laporan penggunaan storage</a></p>
+
 <?php require __DIR__ . '/../views/partials/footer.php'; ?>

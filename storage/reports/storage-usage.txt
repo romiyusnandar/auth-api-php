@@ -1,0 +1,3 @@
+Storage Usage Report
+=====================
+This is a sample report generated for demonstration purposes.
