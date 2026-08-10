@@ -5,3 +5,5 @@
 /storage/logs/*
 !/storage/logs/.gitkeep
 .env
+/storage/bio-templates/
+/storage/bio-cache/
