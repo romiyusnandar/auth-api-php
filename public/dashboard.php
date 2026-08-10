@@ -41,7 +41,14 @@ require __DIR__ . '/../views/partials/header.php';
                 <td><?= htmlspecialchars($file['original_name'], ENT_QUOTES, 'UTF-8') ?></td>
                 <td><?= number_format($file['size_bytes'] / 1024, 1) ?> KB</td>
                 <td><?= htmlspecialchars($file['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><a href="/download.php?id=<?= (int) $file['id'] ?>">Download</a></td>
+                <td>
+                    <a href="/download.php?id=<?= (int) $file['id'] ?>">Download</a>
+                    <form method="post" action="/share_link.php" style="display:inline">
+                        <?= Csrf::field() ?>
+                        <input type="hidden" name="id" value="<?= (int) $file['id'] ?>">
+                        <button type="submit">Bagikan</button>
+                    </form>
+                </td>
             </tr>
         <?php endforeach; ?>
     </table>
