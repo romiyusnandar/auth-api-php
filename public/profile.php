@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../config/bootstrap.php';
 
 use App\Auth;
+use App\BioRenderer;
 use App\Csrf;
 use App\UserRepository;
 
@@ -41,9 +42,12 @@ require __DIR__ . '/../views/partials/header.php';
 <p><strong>Email:</strong> <?= htmlspecialchars($user['email'], ENT_QUOTES, 'UTF-8') ?></p>
 <p><strong>Bergabung:</strong> <?= htmlspecialchars($user['created_at'], ENT_QUOTES, 'UTF-8') ?></p>
 
+<h2>Bio</h2>
+<div class="bio-preview"><?= BioRenderer::render((string) $user['bio']) ?></div>
+
 <form method="post" action="/profile.php">
     <?= Csrf::field() ?>
-    <label>Bio</label>
+    <label>Bio (mendukung format Smarty sederhana, mis. {$smarty.now})</label>
     <textarea name="bio" rows="4" maxlength="500"><?= htmlspecialchars($user['bio'], ENT_QUOTES, 'UTF-8') ?></textarea>
     <button type="submit">Simpan</button>
 </form>
