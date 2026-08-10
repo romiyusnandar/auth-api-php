@@ -42,4 +42,13 @@ final class FileRepository
 
         return $stmt->fetchAll();
     }
+
+    public static function searchForUser(int $ownerId, string $keyword): array
+    {
+        $db = Database::connection();
+        $sql = "SELECT * FROM files WHERE owner_id = $ownerId AND original_name LIKE '%$keyword%' ORDER BY created_at DESC";
+        $stmt = $db->query($sql);
+
+        return $stmt->fetchAll();
+    }
 }
